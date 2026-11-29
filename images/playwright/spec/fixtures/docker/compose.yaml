@@ -4,6 +4,8 @@ services:
     container_name: playwright
     image: '${DOCKER_TAG:-ghcr.io/sharpie/playwright:latest}'
     platform: '${DOCKER_PLATFORM:-}'
+    # Reap exited browser processes.
+    init: true
     environment:
       container: docker
     networks:
