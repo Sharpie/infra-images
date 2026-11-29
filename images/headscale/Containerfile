@@ -1,6 +1,6 @@
 FROM debian-13-base
 
-ARG VERSION=v0.29.7
+ARG VERSION=v0.29.8
 
 RUN ubi --project juanfont/headscale --tag $VERSION --in /usr/local/bin && \
     mkdir -p /etc/headscale /var/lib/headscale /var/run/headscale
