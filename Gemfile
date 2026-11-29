@@ -8,8 +8,8 @@ gem 'specinfra-backend-kubernetes',
   git: 'https://github.com/Sharpie/specinfra-backend-kubernetes'
 
 group :playwright, optional: true do
-  gem 'playwright-ruby-client', '1.63.0'
-  gem 'websocket-driver', '0.8.2'
+  gem 'playwright-ruby-client', '1.65.1'
+  gem 'websocket-driver', '0.9.1'
 end
 
 if File.exist? "#{__FILE__}.local"

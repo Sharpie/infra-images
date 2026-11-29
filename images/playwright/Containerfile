@@ -1,4 +1,4 @@
-ARG VERSION=1.63.0
+ARG VERSION=1.65.1
 FROM mcr.microsoft.com/playwright:v${VERSION}-noble
 
 ENV PLAYWRIGHT_VERSION=${VERSION}
