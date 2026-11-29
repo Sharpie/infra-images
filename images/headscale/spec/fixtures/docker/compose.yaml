@@ -73,9 +73,10 @@ configs:
             wa.keyhole.link: *tailnet-nameservers
 
       disable_check_updates: true
-      ephemeral_node_inactivity_timeout: 30m
+      node:
+        ephemeral:
+          inactivity_timeout: 30m
       node_update_check_interval: 10s
-      randomize_client_port: false
 
       logtail:
         enabled: false
