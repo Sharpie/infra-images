@@ -42,7 +42,7 @@ jobs:
       test-configs: '${{ steps.set-params.outputs.test-configs }}'
       tag: '${{ steps.set-params.outputs.tag }}'
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 1
       - name: Set Project Params
@@ -79,21 +79,21 @@ jobs:
       amd64: '${{ steps.save_output.outputs.amd64 }}'
       arm64: '${{ steps.save_output.outputs.arm64 }}'
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 1
-      - uses: docker/setup-qemu-action@v3
+      - uses: docker/setup-qemu-action@99012661954931238ded8c8b007157a8430204e1 # v4.4.0
         if: "${{ matrix.platform != 'amd64'}}"
         with:
           platforms: '${{ matrix.platform }}'
-      - uses: docker/setup-buildx-action@v3
+      - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
       - name: Build Docker Container
         run: |
           docker buildx bake --load --set "*.platform=linux/${PLATFORM}" --set "${IMAGE}.tags=${DOCKER_TAG}" "${IMAGE}"
       - name: Export Docker Container
         run: |
           docker save -o "${DOCKER_TAR}" "${DOCKER_TAG}"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: '${{ env.DOCKER_TAR }}'
           path: '${{ env.DOCKER_TAR }}'
@@ -118,18 +118,18 @@ jobs:
       DOCKER_TAG: '${{ inputs.image }}:${{ needs.setup.outputs.tag }}-${{ matrix.platform }}'
       BUNDLE_WITH: '${{ inputs.image }}'
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 1
-      - uses: docker/setup-qemu-action@v3
+      - uses: docker/setup-qemu-action@99012661954931238ded8c8b007157a8430204e1 # v4.4.0
         if: "${{ matrix.platform != 'amd64'}}"
         with:
           platforms: '${{ matrix.platform }}'
-      - uses: ruby/setup-ruby@v1
+      - uses: ruby/setup-ruby@145243922b4465b78e04dd66294782c7de45901f # v1.345.0
         with:
           ruby-version: '3.2'
           bundler-cache: true
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: '${{ env.DOCKER_TAR }}'
           path: '.'
@@ -158,14 +158,14 @@ jobs:
       DOCKER_TAR: '${{ inputs.image }}_${{ needs.setup.outputs.tag }}_amd64.tar'
       BUNDLE_WITH: '${{ inputs.image }}'
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 1
-      - uses: ruby/setup-ruby@v1
+      - uses: ruby/setup-ruby@145243922b4465b78e04dd66294782c7de45901f # v1.345.0
         with:
           ruby-version: '3.2'
           bundler-cache: true
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: '${{ env.DOCKER_TAR }}'
           path: '.'
@@ -246,17 +246,17 @@ jobs:
         ports:
           - '5000:5000'
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 1
-      - uses: regclient/actions/regctl-installer@main
+      - uses: regclient/actions/regctl-installer@dd58ad94f76adb73d8ac1bf75ed25f01545d5b32 # v0.2.0
       - name: Login to GitHub Container Registry
-        uses: regclient/actions/regctl-login@main
+        uses: regclient/actions/regctl-login@dd58ad94f76adb73d8ac1bf75ed25f01545d5b32 # v0.2.0
         with:
           registry: ghcr.io
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           merge-multiple: true
       - name: Import Docker Images
