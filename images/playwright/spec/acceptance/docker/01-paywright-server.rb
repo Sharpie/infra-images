@@ -15,10 +15,10 @@ context 'Playwright Server' do
   it 'can open browsers' do
     ip_addr = command('hostname -i').stdout.chomp
 
-    pw = Playwright.connect_to_browser_server("ws://#{ip_addr}:8080/ws", browser_type: 'firefox')
-    ff = pw.browser
+    pw = Playwright.connect_to_browser_server("ws://#{ip_addr}:8080/ws", browser_type: 'chromium')
+    browser = pw.browser
 
-    page = ff.new_page
+    page = browser.new_page
 
     page.goto('https://icanhazip.com')
     content = page.query_selector('body pre').inner_html.chomp
