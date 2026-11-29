@@ -1,4 +1,6 @@
 [tools]
+ruby = '4.0'
+
 docker-cli = 'latest'
 docker-compose = 'latest'
 
