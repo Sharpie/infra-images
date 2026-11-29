@@ -1,25 +1,31 @@
 ARG VERSION=1.65.1
 FROM mcr.microsoft.com/playwright:v${VERSION}-noble
 
+# NOTE: An ARG declared before FROM is only visible to FROM lines.
+#       Re-declare it so the build stage inherits the default value.
+ARG VERSION
 ENV PLAYWRIGHT_VERSION=${VERSION}
 
 RUN set -xe \
-    && apt update \
-    && apt full-upgrade -y \
-    && apt autoremove -y \
-    && DEBIAN_FRONTEND=noninteractive apt install -y --no-install-recommends bind9-dnsutils ca-certificates curl \
+    && export DEBIAN_FRONTEND=noninteractive \
+    && apt-get update \
+    && apt-get full-upgrade -y \
+    && apt-get autoremove -y \
+    && apt-get install -y --no-install-recommends bind9-dnsutils ca-certificates curl \
        file iproute2 iputils-ping netcat-traditional procps vim-tiny \
     && update-alternatives --set editor /usr/bin/vim.tiny \
-    && update-alternatives --install /usr/bin/vim vim /usr/bin/vim.tiny 1
+    && update-alternatives --install /usr/bin/vim vim /usr/bin/vim.tiny 1 \
+    && rm -rf /var/lib/apt/lists/*
 
 RUN set -xe \
-    && /usr/bin/npx -y playwright@${VERSION} install chromium --with-deps
+    && test -n "${VERSION}" \
+    && npm install -g "playwright@${VERSION}" \
+    && npm cache clean --force \
+    && playwright --version
 
 
 EXPOSE 8080/tcp
 
 HEALTHCHECK --start-period=30s CMD /usr/bin/curl -f http://127.0.0.1:8080/ws
 
-# Shell invocation used to interpolate PLAYWRIGHT_VERSION. Shell
-# replaced by exec so that shutdown signals go directly to npx.
-CMD ["/bin/sh", "-c", "exec /usr/bin/npx playwright@${PLAYWRIGHT_VERSION} run-server --host 0.0.0.0 --port 8080 --path /ws"]
+CMD ["playwright", "run-server", "--host", "0.0.0.0", "--port", "8080", "--path", "/ws"]
