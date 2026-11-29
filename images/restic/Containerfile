@@ -1,7 +1,7 @@
 FROM alpine-3-base
 
-ARG VERSION=v0.18.1
-ARG REST_VERSION=v0.14.0
+ARG VERSION=v0.20.0
+ARG REST_VERSION=v0.15.0
 
 RUN apk add openssh
 
